@@ -6,24 +6,20 @@ import { bookingRoutes } from "./src/routes/booking";
 const app = new Elysia()
   .use(
     cors({
-      origin: "http://localhost:3000",
+      origin: process.env.FRONTEND_URL ?? "http://localhost:3000",
       methods: ["GET", "POST"],
     })
   )
   .use(bookingRoutes)
-  .get("/", () => {
-    return {
-      success: true,
-      message: "Aurelia Residences Backend is running!",
-    };
-  })
-  .get("/health", () => {
-    return {
-      status: "UP",
-      service: "Aurelia Backend",
-    };
-  })
-  .listen(4000);
+  .get("/", () => ({
+    success: true,
+    message: "Aurelia Residences Backend is running!",
+  }))
+  .get("/health", () => ({
+    status: "UP",
+    service: "Aurelia Backend",
+  }))
+  .listen(Number(process.env.PORT) || 4000);
 
 console.log(
   `Backend running at http://localhost:${app.server?.port}`
